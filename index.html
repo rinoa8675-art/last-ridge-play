@@ -33,6 +33,10 @@ html[data-lang=zh] body{font-weight:700}
 #feed div{background:rgba(14,16,30,.78);border:2px solid #000;padding:1px 8px 0;white-space:nowrap;transition:opacity .4s}
 #feed b{font-weight:400}#feed em{font-style:normal;color:#ffe14a;margin:0 5px}
 #topbtn{position:absolute;right:calc(10px + env(safe-area-inset-right));top:8px;display:flex;flex-direction:column;gap:6px;pointer-events:auto}
+#topbtn button svg{display:block;margin:0 auto}
+/* 누가 나갔다·자리를 비웠다·돌아왔다: 대기실과 결과 화면 위에도 뜬다 */
+#note{position:absolute;z-index:6;left:50%;top:62px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none}#note.high{top:8px}
+#note div{background:#fff;color:#111;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:3px 16px 1px;font-size:clamp(17px,calc(var(--vh)*5),23px);white-space:nowrap;transform:skew(-6deg);animation:pin .18s both;transition:opacity .3s}#note div.bad{background:#e8392a;color:#fff}#note div.out{opacity:0}#note i{display:inline-block;width:.75em;height:.75em;border:2px solid #000;margin-right:7px;vertical-align:-1px}
 #topbtn button{width:40px;height:34px;font:inherit;font-size:16px;color:#fff;background:rgba(16,18,34,.75);border:2.5px solid #000;outline:1.5px solid rgba(255,255,255,.4);padding:0;cursor:pointer}
 /* 가운데 */
 #cross{position:absolute;left:50%;top:50%;width:0;height:0}
@@ -40,7 +44,7 @@ html[data-lang=zh] body{font-weight:700}
 #cross i:nth-child(1),#cross i:nth-child(2){width:9px;height:2px;top:-1px}#cross i:nth-child(3),#cross i:nth-child(4){width:2px;height:9px;left:-1px}
 #cross.hot i{background:#ff4a38}
 #hide{position:absolute;left:50%;bottom:calc(52px + env(safe-area-inset-bottom));transform:translateX(-50%) skew(-6deg);background:#4f8f3c;color:#fff;font-size:14px;opacity:0;transition:opacity .18s}#hide.on{opacity:1}
-#rejoin{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,7,14,.55)}#rejoin.on{display:flex}#rejoin .tag{font-size:20px;padding:6px 20px 3px}
+#rejoin{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,7,14,.55)}#rejoin.on{display:flex;flex-direction:column;gap:9px}#rejoin b{font-weight:400;font-size:15px;color:#fff;text-shadow:0 2px 0 #000}#rejoin .tag{font-size:20px;padding:6px 20px 3px}
 #cross b{position:absolute;left:-1.5px;top:-1.5px;width:3px;height:3px;background:#fff;box-shadow:0 0 0 1.5px #000;border-radius:50%}
 #hitm{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;opacity:0;transform:rotate(45deg)}
 #hitm:before,#hitm:after{content:"";position:absolute;background:#fff;box-shadow:0 0 0 1.5px #000}
@@ -117,6 +121,8 @@ h1{font-size:clamp(40px,calc(var(--vh)*13),84px);font-weight:400;margin:0;letter
 .chip.empty{background:#2a2d44;color:#8088a8}.chip small{display:block;font-size:11px;margin-top:-3px}
 table.sb{border-collapse:collapse;margin:10px auto 6px;font-size:clamp(14px,calc(var(--vh)*4),18px);transform:skew(-4deg)}
 table.sb td,table.sb th{border:3px solid #000;padding:2px 14px 0;background:#16182a;font-weight:400}table.sb th{background:#ffe14a;color:#111}table.sb tr.me td{background:#2b3358}table.sb td i{display:inline-block;width:14px;height:14px;border:2px solid #000;margin-right:6px;vertical-align:-1px}
+/* 하던 방 */
+.last{display:none;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:10px auto 0;padding:5px 14px;background:rgba(16,18,34,.85);border:3px solid #000;font-size:clamp(14px,calc(var(--vh)*4.2),18px);width:fit-content;max-width:94%}.last.on{display:flex}.last.ok{border-color:#7fe06a}.last .btn{margin:0;font-size:clamp(15px,calc(var(--vh)*4.4),19px)}table.sb td small{font-size:.72em;color:#b9c2e4}
 /* 방 설정 */
 .opts{display:flex;gap:6px 16px;justify-content:center;flex-wrap:wrap;margin:8px 0 2px}.opts.col{flex-direction:column;align-items:center}
 .opt{display:flex;align-items:center;gap:4px;font-size:clamp(13px,calc(var(--vh)*3.7),16px)}.opt span{margin-right:4px;color:#ffe14a;text-shadow:0 2px 0 #000}
@@ -173,7 +179,7 @@ html[data-lang=en] .tag{font-size:14px}html[data-lang=en] h1{font-size:clamp(38p
       <div id="ammo" class="ink"><span id="aName"></span><span id="aMag"></span><span id="aRes"></span><svg id="aRe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 3v5.500h-5.500" stroke-linejoin="round"/></svg></div>
     </div>
     <span class="tag" id="hide">숨음</span>
-    <div id="rejoin"><span class="tag">다시 연결하는 중…</span></div>
+    <div id="rejoin"><span class="tag">다시 연결하는 중…</span><b id="rjTxt"></b></div>
     <div id="spec"><span class="tag" id="specTxt"></span></div>
     <div id="stickHint"></div>
     <div id="stick"><i></i></div>
@@ -183,17 +189,18 @@ html[data-lang=en] .tag{font-size:14px}html[data-lang=en] h1{font-size:clamp(38p
     <div class="tb" id="bPose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2.4" fill="currentColor"/><path d="M12 7.5v7M8 10.5h8M12 14.5l-3 7M12 14.5l3 7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="6.5" r="2.4" fill="currentColor"/><path d="M12 10l-2 5.5h6l-.5 5.5M10 15.5L6.5 21M12.500 12l5 1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="12.500" r="2.400" fill="currentColor"/><path d="M15.500 14.500L3 17.500M15.500 14.500l3 4M9 16l-3-3"/></svg></div>
     <div class="tb" id="bNade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 9c4.200 0 6.500 2.800 6.500 6.500S16 22 12 22s-6.500-2.800-6.500-6.500S7.800 9 12 9z"/><path d="M9.500 9V5h5v4M14.500 5.500l4 1.500 1 4M6 15.500h12"/><circle cx="7" cy="5" r="1.800"/></svg><small id="nNade"></small></div>
     <div class="tb" id="bSwap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg></div>
-    <div id="topbtn"><button id="bMenu" aria-label="menu">☰</button><button id="bSnd" aria-label="sound">♪</button></div>
+    <div id="topbtn"><button id="bHome" aria-label="main menu"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 3.2L2.500 11.500h2.700V20.500h5.200v-5.700h3.200v5.700h5.200v-9h2.700z"/></svg></button><button id="bMenu" aria-label="menu">☰</button><button id="bSnd" aria-label="sound">♪</button></div>
   </div>
+  <div id="note"></div>
   <div id="screen"></div>
   <div id="load"><span id="loadTxt">마지막 능선</span><u><b id="loadBar"></b></u></div>
 </div>
-<script>window.ASSETV='d42b45fc';window.BUILD='fc038cb9'</script><script>(()=>{const S=['ko','en','zh'],pick=v=>{v=String(v||'').toLowerCase();return v.startsWith('ko')?'ko':v.startsWith('zh')?'zh':v?'en':''},Q=new URLSearchParams(location.search).get('lang');let L=S.includes(Q)?Q:'';try{if(L)localStorage.setItem('play.lang',L);else L=localStorage.getItem('play.lang')||''}catch(e){}
+<script>window.ASSETV='d42b45fc';window.BUILD='0ff19c03'</script><script>(()=>{const S=['ko','en','zh'],pick=v=>{v=String(v||'').toLowerCase();return v.startsWith('ko')?'ko':v.startsWith('zh')?'zh':v?'en':''},Q=new URLSearchParams(location.search).get('lang');let L=S.includes(Q)?Q:'';try{if(L)localStorage.setItem('play.lang',L);else L=localStorage.getItem('play.lang')||''}catch(e){}
 if(!S.includes(L))L=/^(localhost|127\.)/.test(location.hostname)?'ko':pick(navigator.language)||'ko';window.__LANG=L;const H=document.documentElement;H.lang=L==='zh'?'zh-Hans':L;H.dataset.lang=L;
 window.__setLang=v=>{try{localStorage.setItem('play.lang',v)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');if(u.href!==location.href)history.replaceState(null,'',u);location.reload()};
 window.__langs=el=>{for(const[v,t]of[['ko','한국어'],['en','English'],['zh','中文']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=v==='zh'?'zh-Hans':v;b.setAttribute('aria-pressed',v===L);b.onclick=e=>{e.stopPropagation();if(v!==L)window.__setLang(v)};el.append(b)}el.setAttribute('role','group');el.setAttribute('aria-label','Language');el.classList.add('langs')};
 const D={"마지막 능선":["Last Ridge","最后的山脊"],"숨음":["Hidden","已隐藏"],"다시 연결하는 중…":["Reconnecting…","正在重新连接……"]};if(L!=='ko'){const i=L==='en'?0:1,T=s=>{const k=s.trim();let v=D[k],a=[];if(!v){let n=0;v=D[k.replace(/\d+(?:\.\d+)*/g,m=>(a.push(m),'{'+n+++'}'))]}return v?s.replace(k,()=>v[i].replace(/\{(\d+)\}/g,(m,x)=>a[x])):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
-<script type="module" src="game.bundle.js?v=fc038cb9"></script>
+<script type="module" src="game.bundle.js?v=0ff19c03"></script>
 </body>
 </html>

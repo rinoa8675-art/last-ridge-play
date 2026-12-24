@@ -8,7 +8,7 @@
 <title>마지막 능선</title>
 <meta name="claude:search" content="마지막 능선은 만화풍(굵은 먹선, 셀 셰이딩) 1인칭 배틀로얄 초안이다. 실외 농장 지도에서 소총과 저격총으로 싸우고 방탄복·헬멧·붕대·길리슈트를 주우며, 줄어드는 구역 안에서 마지막까지 살아남는다. 모바일 가로 화면용 3D 웹게임. 슈팅, FPS, 서바이벌.">
 <meta property="og:title" content="마지막 능선 · Last Ridge">
-<meta name="description" content="만화풍 1인칭 4인 배틀로얄. 소총과 저격총, 방탄복과 헬멧, 줄어드는 구역. 방 코드로 친구와 바로 겨룬다.">
+<meta name="description" content="만화풍 1인칭 4인 배틀로얄과 캠페인. 소총과 저격총, 방탄복과 헬멧, 줄어드는 구역. 방 코드로 친구와 바로 겨룬다.">
 <style>
 @font-face{font-family:BHS;src:url(a/font/bhs-ko.woff2) format('woff2');font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7AF}
 @font-face{font-family:BHS;src:url(a/font/bhs-la.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF}
@@ -100,9 +100,21 @@ html[data-lang=zh] body{font-weight:700}
 #bPose svg{display:none;width:66%;height:66%}#bPose svg:nth-child(1){display:block}#bPose.p1 svg:nth-child(1),#bPose.p2 svg:nth-child(1){display:none}#bPose.p1 svg:nth-child(2),#bPose.p2 svg:nth-child(3){display:block}#bPose.p1,#bPose.p2{background:rgba(255,225,74,.92);color:#111}
 #bNade{width:54px;height:54px;right:calc(156px + env(safe-area-inset-right));bottom:calc(140px + env(safe-area-inset-bottom))}
 #bSwap{width:50px;height:50px;right:calc(190px + env(safe-area-inset-right));bottom:calc(76px + env(safe-area-inset-bottom))}
+#bAct{display:none;right:calc(84px + env(safe-area-inset-right));bottom:calc(208px + env(safe-area-inset-bottom));min-width:112px;height:46px;border-radius:0;padding:0 16px;background:#ffe14a;color:#111;transform:skew(-6deg);font-size:20px;box-shadow:4px 4px 0 #000;outline:none;white-space:nowrap;animation:actp .7s infinite alternate}#bAct.on{display:flex}@keyframes actp{to{background:#fff}}
+#radio{position:absolute;left:50%;top:62px;transform:translateX(-50%);max-width:min(560px,calc(var(--vw)*56));background:#fff8e0;color:#111;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:5px 14px 4px;font-size:14px;line-height:1.35;text-align:center;opacity:0;transition:opacity .2s;word-break:keep-all}#radio.on{opacity:1}
+#moods{position:absolute;inset:0}#moods b{position:absolute;left:0;top:0;font-weight:400;font-size:38px;color:#ffe14a;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 4px 0 #000}#arcs i.see{background:#ffe14a;height:16px;width:44px;left:-22px;transform-origin:22px 150px}
+#boss{display:none;align-items:center;gap:8px;font-size:15px}#boss.on{display:flex}#boss u{display:block;width:min(230px,calc(var(--vw)*26));height:13px;border:3px solid #000;background:#16182a;box-shadow:2px 2px 0 #000;transform:skew(-10deg)}#boss u b{display:block;height:100%;background:#e8392a;transition:width .15s}
+/* 임무 고르기 */
+.card.mis{width:min(800px,calc(var(--vw)*95));max-width:none;padding:6px 10px}.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 10px}
+.mc{position:relative;height:clamp(52px,calc(var(--vh)*18.5),86px);font:inherit;color:#fff;border:3.5px solid #000;box-shadow:3px 3px 0 #000;padding:0;overflow:hidden;cursor:pointer;transform:skew(-4deg);text-align:left}.mc b{position:absolute;left:8px;top:-2px;font-weight:400;font-size:clamp(26px,calc(var(--vh)*9),40px);text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,3px 4px 0 #e8392a}
+.mc span{position:absolute;left:9px;right:4px;bottom:1px;font-size:clamp(12px,calc(var(--vh)*3.9),16px);white-space:nowrap;text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000}.mc .st{left:auto;right:5px;top:5px;bottom:auto}.mc.sel{outline:4px solid #ffe14a}.mc.lock{filter:grayscale(1) brightness(.42);cursor:default}
+.st svg{width:17px;height:17px;fill:#16182a;stroke:#000;stroke-width:2.4;margin-left:1px;paint-order:stroke}.st svg.on{fill:#ffe14a}.st.big3 svg{width:clamp(34px,calc(var(--vh)*12),54px);height:auto;stroke-width:1.8;margin:0 3px}
+.mdet{display:flex;gap:16px;margin-top:9px;background:rgba(12,14,28,.9);border:3px solid #000;padding:7px 14px 9px;text-align:left}.ml{flex:1;min-width:0}.mr{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:5px}.mr .rowb{margin:2px 0 0;flex-wrap:nowrap}.mr .btn{font-size:clamp(14px,calc(var(--vh)*4.3),19px);padding:5px 14px 3px}
+.mt{font-size:clamp(17px,calc(var(--vh)*5.4),24px);color:#ffe14a}.mt small{font-size:.62em;color:#fff;margin-left:9px}.mdet p{margin:1px 0 4px;font-size:clamp(12px,calc(var(--vh)*3.5),14.5px);line-height:1.35;word-break:keep-all}.mdet ul,.rs{list-style:none;margin:0;padding:0;font-size:clamp(11px,calc(var(--vh)*3.2),13px);color:#9aa3c4;line-height:1.45}.mdet li:before,.rs li:before{content:"";display:inline-block;width:9px;height:9px;border:2px solid #000;background:#3a3f5c;margin-right:7px;transform:rotate(45deg)}.mdet li.on,.rs li.on{color:#fff}.mdet li.on:before,.rs li.on:before{background:#ffe14a}
+.rs{display:inline-block;text-align:left;font-size:clamp(13px,calc(var(--vh)*3.8),16px);margin:4px 0}.opt button.wide{min-width:150px}.opt button[disabled]{opacity:.3}
 #bHeal{position:relative;flex:none;width:46px;height:46px;margin-right:2px}
-body.pc .tb,body.pc #stickHint{display:none}body.pc #bars #bHeal{display:flex;pointer-events:none;width:40px;height:40px}body.pc #bNade{display:flex;pointer-events:none;width:40px;height:40px;right:auto;left:calc(47% + 215px);bottom:calc(12px + env(safe-area-inset-bottom))}body.pc #aRe{display:none}
-#hud.dead .tb,#hud.dead #stickHint,#hud.dead #stick,#hud.dead #ammo{display:none}
+body.pc .tb,body.pc #stickHint{display:none}body.pc #bAct.on{display:flex;right:auto;left:50%;margin-left:-66px;bottom:26%;pointer-events:none}body.pc #bars #bHeal{display:flex;pointer-events:none;width:40px;height:40px}body.pc #bNade{display:flex;pointer-events:none;width:40px;height:40px;right:auto;left:calc(47% + 215px);bottom:calc(12px + env(safe-area-inset-bottom))}body.pc #aRe{display:none}
+#hud.dead .tb,#hud.dead #stickHint,#hud.dead #stick,#hud.dead #ammo{display:none!important}#hud.cine>*:not(.ink){visibility:hidden}#hud.cine #bars{display:none!important}
 /* 화면(제목·대기실·결과) */
 #screen{display:none;pointer-events:auto;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,rgba(10,12,24,.25),rgba(6,7,14,.82))}
 #screen.on{display:flex}#screen.clear{background:none;pointer-events:none}#screen.clear .card{pointer-events:auto}
@@ -160,7 +172,9 @@ html[data-lang=en] .tag{font-size:14px}html[data-lang=en] h1{font-size:clamp(38p
   <div id="pad"></div>
   <div id="hud" class="off">
     <div class="tl"><span class="tag" id="tAlive"></span><span class="tag dark" id="tKills"></span><span class="tag dark" id="tRound" style="display:none"></span></div>
-    <div id="zone"><span class="tag dark" id="zTxt"></span><div id="zDir" class="ink"><i id="zArrow"></i><span id="zDist"></span></div></div>
+    <div id="zone"><span class="tag dark" id="zTxt"></span><div id="zDir" class="ink"><i id="zArrow"></i><span id="zDist"></span></div><div id="boss" class="ink"><span id="bossN"></span><u><b id="bossB"></b></u></div></div>
+    <div id="moods"></div>
+    <div id="radio"></div>
     <div id="feed"></div>
     <div id="arcs"></div>
     <div id="cross"><i></i><i></i><i></i><i></i><b></b></div>
@@ -188,6 +202,7 @@ html[data-lang=en] .tag{font-size:14px}html[data-lang=en] h1{font-size:clamp(38p
     <div class="tb" id="bJump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14l7-8 7 8M5 20h14"/></svg></div>
     <div class="tb" id="bPose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2.4" fill="currentColor"/><path d="M12 7.5v7M8 10.5h8M12 14.5l-3 7M12 14.5l3 7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="6.5" r="2.4" fill="currentColor"/><path d="M12 10l-2 5.5h6l-.5 5.5M10 15.5L6.5 21M12.500 12l5 1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="12.500" r="2.400" fill="currentColor"/><path d="M15.500 14.500L3 17.500M15.500 14.500l3 4M9 16l-3-3"/></svg></div>
     <div class="tb" id="bNade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 9c4.200 0 6.500 2.800 6.500 6.500S16 22 12 22s-6.500-2.800-6.500-6.500S7.800 9 12 9z"/><path d="M9.500 9V5h5v4M14.500 5.500l4 1.500 1 4M6 15.500h12"/><circle cx="7" cy="5" r="1.800"/></svg><small id="nNade"></small></div>
+    <div class="tb" id="bAct"><span id="actTxt"></span></div>
     <div class="tb" id="bSwap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg></div>
     <div id="topbtn"><button id="bHome" aria-label="main menu"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 3.2L2.500 11.500h2.700V20.500h5.200v-5.700h3.200v5.700h5.200v-9h2.700z"/></svg></button><button id="bMenu" aria-label="menu">☰</button><button id="bSnd" aria-label="sound">♪</button></div>
   </div>
@@ -195,12 +210,12 @@ html[data-lang=en] .tag{font-size:14px}html[data-lang=en] h1{font-size:clamp(38p
   <div id="screen"></div>
   <div id="load"><span id="loadTxt">마지막 능선</span><u><b id="loadBar"></b></u></div>
 </div>
-<script>window.ASSETV='d42b45fc';window.BUILD='0ff19c03'</script><script>(()=>{const S=['ko','en','zh'],pick=v=>{v=String(v||'').toLowerCase();return v.startsWith('ko')?'ko':v.startsWith('zh')?'zh':v?'en':''},Q=new URLSearchParams(location.search).get('lang');let L=S.includes(Q)?Q:'';try{if(L)localStorage.setItem('play.lang',L);else L=localStorage.getItem('play.lang')||''}catch(e){}
+<script>window.ASSETV='d42b45fc';window.BUILD='d658256b'</script><script>(()=>{const S=['ko','en','zh'],pick=v=>{v=String(v||'').toLowerCase();return v.startsWith('ko')?'ko':v.startsWith('zh')?'zh':v?'en':''},Q=new URLSearchParams(location.search).get('lang');let L=S.includes(Q)?Q:'';try{if(L)localStorage.setItem('play.lang',L);else L=localStorage.getItem('play.lang')||''}catch(e){}
 if(!S.includes(L))L=/^(localhost|127\.)/.test(location.hostname)?'ko':pick(navigator.language)||'ko';window.__LANG=L;const H=document.documentElement;H.lang=L==='zh'?'zh-Hans':L;H.dataset.lang=L;
 window.__setLang=v=>{try{localStorage.setItem('play.lang',v)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');if(u.href!==location.href)history.replaceState(null,'',u);location.reload()};
 window.__langs=el=>{for(const[v,t]of[['ko','한국어'],['en','English'],['zh','中文']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=v==='zh'?'zh-Hans':v;b.setAttribute('aria-pressed',v===L);b.onclick=e=>{e.stopPropagation();if(v!==L)window.__setLang(v)};el.append(b)}el.setAttribute('role','group');el.setAttribute('aria-label','Language');el.classList.add('langs')};
 const D={"마지막 능선":["Last Ridge","最后的山脊"],"숨음":["Hidden","已隐藏"],"다시 연결하는 중…":["Reconnecting…","正在重新连接……"]};if(L!=='ko'){const i=L==='en'?0:1,T=s=>{const k=s.trim();let v=D[k],a=[];if(!v){let n=0;v=D[k.replace(/\d+(?:\.\d+)*/g,m=>(a.push(m),'{'+n+++'}'))]}return v?s.replace(k,()=>v[i].replace(/\{(\d+)\}/g,(m,x)=>a[x])):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
-<script type="module" src="game.bundle.js?v=0ff19c03"></script>
+<script type="module" src="game.bundle.js?v=d658256b"></script>
 </body>
 </html>

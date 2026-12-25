@@ -52,15 +52,15 @@ html[data-lang=zh] body{font-weight:700}
 #hitm.head:before,#hitm.head:after{background:#ff3a28}#hitm.arm:before,#hitm.arm:after{background:#6cc4ff}#hitm.kill{transform:rotate(45deg) scale(1.5)}
 #nums{position:absolute;left:50%;top:50%}
 #nums div{position:absolute;left:26px;top:-34px;font-size:19px;white-space:nowrap;will-change:transform,opacity}
-#nums div.head{color:#ff5a48;font-size:23px}#nums div.arm{color:#8fd2ff}
+#nums div.head{color:#ff5a48;font-size:23px}#nums div.hs{left:0;top:-92px;translate:-50% 0;font-size:clamp(26px,calc(var(--vh)*9),40px);color:#ffe14a;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 4px 0 #e8392a}#nums div.arm{color:#8fd2ff}
 #arcs{position:absolute;left:50%;top:50%}
 #arcs i{position:absolute;left:-46px;top:-150px;width:92px;height:22px;border-radius:50% 50% 0 0/100% 100% 0 0;background:#ff3a28;border:2.5px solid #000;border-bottom:0;transform-origin:46px 150px;opacity:0;will-change:transform,opacity}
 #arcs i.shot{background:#ffe14a;height:12px;width:60px;left:-30px;transform-origin:30px 150px}#arcs i.arm{background:#6cc4ff}#arcs i.nade{background:#ff8a2a;height:26px}
 /* 총소리: 난 쪽에 물결. 가까울수록 굵고 줄이 많다 */
-#arcs .sd{position:absolute;left:-34px;top:-20px;width:68px;height:40px;opacity:0;will-change:transform,opacity}#arcs .sd svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#arcs .sd path{fill:none;stroke-linecap:round}#arcs .sd .k{stroke:#000}#arcs .sd b{position:absolute;left:50%;top:46px;font-weight:400;white-space:nowrap}
-#arcs .s0 .k{stroke-width:9.5}#arcs .s0 path:not(.k){stroke:#ff4a20;stroke-width:5.5}#arcs .s0 b{color:#ff7a4a;font-size:23px}
-#arcs .s1 .k{stroke-width:7.5}#arcs .s1 path:not(.k){stroke:#ffa62a;stroke-width:4}#arcs .s1 b{color:#ffb84a;font-size:18px}#arcs .s1 path:nth-child(n+5){display:none}
-#arcs .s2 .k{stroke-width:5.5}#arcs .s2 path:not(.k){stroke:#fff3a8;stroke-width:2.4}#arcs .s2 b{color:#fff3a8;font-size:14px}#arcs .s2 path:nth-child(n+3){display:none}
+#arcs .sd{position:absolute;left:-34px;top:-20px;width:68px;height:40px;opacity:0;will-change:transform,opacity}#arcs .sd svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#arcs .sd path{fill:none;stroke-linecap:round}#arcs .sd .k{stroke:#000}#arcs .sd .ah{stroke:#000;stroke-width:3.5;stroke-linejoin:round;fill:#fff3a8}#arcs .s0 .ah{fill:#ff4a20}#arcs .s1 .ah{fill:#ffa62a}#arcs .sd b{position:absolute;left:50%;top:46px;font-weight:400;white-space:nowrap}
+#arcs .s0 .k{stroke-width:9.5}#arcs .s0 path:not(.k):not(.ah){stroke:#ff4a20;stroke-width:5.5}#arcs .s0 b{color:#ff7a4a;font-size:23px}
+#arcs .s1 .k{stroke-width:7.5}#arcs .s1 path:not(.k):not(.ah){stroke:#ffa62a;stroke-width:4}#arcs .s1 b{color:#ffb84a;font-size:18px}#arcs .s1 path:nth-child(n+6){display:none}
+#arcs .s2 .k{stroke-width:5.5}#arcs .s2 path:not(.k):not(.ah){stroke:#fff3a8;stroke-width:2.4}#arcs .s2 b{color:#fff3a8;font-size:15px}#arcs .s2 path:nth-child(n+4){display:none}
 #scope{display:none;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent calc(var(--vh)*41.5),#000 calc(var(--vh)*42),#07080c calc(var(--vh)*43.2),#000 calc(var(--vh)*44))}
 #scope.on{display:block}
 #scope:before,#scope:after{content:"";position:absolute;background:#000}
@@ -255,12 +255,12 @@ html[data-lang=en] .tag{font-size:14px}html[data-lang=en] h1{font-size:clamp(38p
   <div id="screen"></div>
   <div id="load"><span id="loadTxt">마지막 능선</span><u><b id="loadBar"></b></u></div>
 </div>
-<script>window.ASSETV='0172edf7';window.BUILD='17db2d00'</script><script>(()=>{const S=['ko','en','zh'],pick=v=>{v=String(v||'').toLowerCase();return v.startsWith('ko')?'ko':v.startsWith('zh')?'zh':v?'en':''},Q=new URLSearchParams(location.search).get('lang');let L=S.includes(Q)?Q:'';try{if(L)localStorage.setItem('play.lang',L);else L=localStorage.getItem('play.lang')||''}catch(e){}
+<script>window.ASSETV='0172edf7';window.BUILD='f6925ddd'</script><script>(()=>{const S=['ko','en','zh'],pick=v=>{v=String(v||'').toLowerCase();return v.startsWith('ko')?'ko':v.startsWith('zh')?'zh':v?'en':''},Q=new URLSearchParams(location.search).get('lang');let L=S.includes(Q)?Q:'';try{if(L)localStorage.setItem('play.lang',L);else L=localStorage.getItem('play.lang')||''}catch(e){}
 if(!S.includes(L))L=/^(localhost|127\.)/.test(location.hostname)?'ko':pick(navigator.language)||'ko';window.__LANG=L;const H=document.documentElement;H.lang=L==='zh'?'zh-Hans':L;H.dataset.lang=L;
 window.__setLang=v=>{try{localStorage.setItem('play.lang',v)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');if(u.href!==location.href)history.replaceState(null,'',u);location.reload()};
 window.__langs=el=>{for(const[v,t]of[['ko','한국어'],['en','English'],['zh','中文']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=v==='zh'?'zh-Hans':v;b.setAttribute('aria-pressed',v===L);b.onclick=e=>{e.stopPropagation();if(v!==L)window.__setLang(v)};el.append(b)}el.setAttribute('role','group');el.setAttribute('aria-label','Language');el.classList.add('langs')};
 const D={"마지막 능선":["Last Ridge","最后的山脊"],"숨음":["Hidden","已隐藏"],"다시 연결하는 중…":["Reconnecting…","正在重新连接……"],"건너뛰기 ▸▸":["Skip ▸▸","跳过 ▸▸"],"방장을 기다리는 중…":["Waiting for the host…","正在等待房主……"]};if(L!=='ko'){const i=L==='en'?0:1,T=s=>{const k=s.trim();let v=D[k],a=[];if(!v){let n=0;v=D[k.replace(/\d+(?:\.\d+)*/g,m=>(a.push(m),'{'+n+++'}'))]}return v?s.replace(k,()=>v[i].replace(/\{(\d+)\}/g,(m,x)=>a[x])):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
-<script type="module" src="game.bundle.js?v=17db2d00"></script>
+<script type="module" src="game.bundle.js?v=f6925ddd"></script>
 </body>
 </html>

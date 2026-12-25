@@ -28,7 +28,8 @@ html[data-lang=zh] body{font-weight:700}
 .tl{position:absolute;left:calc(12px + env(safe-area-inset-left));top:9px;display:flex;gap:7px}
 #zone{position:absolute;left:50%;top:8px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
 #zDir{display:none;align-items:center;gap:6px;font-size:15px}#zDir.on{display:flex}
-#zDir i{display:block;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:16px solid #ff5a3a;filter:drop-shadow(1.5px 2px 0 #000)}
+/* 가야 할 쪽: 자루가 달린 화살표(←). 캠페인 목표는 노랑, 안전 구역은 빨강 */
+#zDir i{display:block;width:clamp(34px,calc(var(--vh)*11),46px);height:clamp(34px,calc(var(--vh)*11),46px);will-change:transform}#zDir svg{display:block;width:100%;height:100%;overflow:visible}#zDir path{fill:#ff5a3a;stroke:#000;stroke-width:3;stroke-linejoin:round;paint-order:stroke}#zDir.goal path{fill:#ffe14a}#zDir.goal{font-size:21px}#zDir.goal i{width:clamp(38px,calc(var(--vh)*13.5),58px);height:clamp(38px,calc(var(--vh)*13.5),58px)}
 #mini{position:absolute;right:calc(8px + env(safe-area-inset-right));top:7px;width:var(--mm);height:var(--mm)}
 #feed{position:absolute;right:calc(14px + var(--mm) + env(safe-area-inset-right));top:46px;display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:13.5px}
 #feed div{background:rgba(14,16,30,.78);border:2px solid #000;padding:1px 8px 0;white-space:nowrap;transition:opacity .4s}
@@ -72,7 +73,7 @@ html[data-lang=zh] body{font-weight:700}
 #sDist{position:absolute;right:calc(50% + var(--vh)*13);top:calc(50% - var(--vh)*9);font-weight:400;font-size:clamp(14px,calc(var(--vh)*5),24px);color:#ffe14a}
 #toast{position:absolute;left:50%;bottom:27%;transform:translateX(-50%) skew(-6deg);background:#16182a;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:2px 14px 0;font-size:16px;opacity:0;transition:opacity .2s;white-space:nowrap}
 #toast.show{opacity:1}
-#banner{position:absolute;left:50%;top:19%;transform:translate(-50%,-30px) skew(-6deg) scale(.8);opacity:0;transition:all .22s cubic-bezier(.2,1.6,.4,1);text-align:center;background:#fff;color:#111;border:4px solid #000;box-shadow:6px 6px 0 #000;padding:3px 22px 1px;white-space:nowrap}
+#banner{position:absolute;left:50%;top:calc(44px + max(38px,min(58px,var(--vh)*13.5)));transform:translate(-50%,-30px) skew(-6deg) scale(.8);opacity:0;transition:all .22s cubic-bezier(.2,1.6,.4,1);text-align:center;background:#fff;color:#111;border:4px solid #000;box-shadow:6px 6px 0 #000;padding:3px 22px 1px;white-space:nowrap}
 #banner.show{opacity:1;transform:translate(-50%,0) skew(-6deg) scale(1)}
 #banner b{display:block;font-size:26px;font-weight:400}#banner i{display:block;font-style:normal;font-size:14px;color:#444;margin-top:-3px}
 #banner.red{background:#e8392a;color:#fff}#banner.red i{color:#ffd9d0}#banner.yel{background:#ffe14a}
@@ -210,7 +211,7 @@ html[data-lang=en] .tag{font-size:14px}html[data-lang=en] h1{font-size:clamp(38p
   <div id="pad"></div>
   <div id="hud" class="off">
     <div class="tl"><span class="tag" id="tAlive"></span><span class="tag dark" id="tKills"></span><span class="tag dark" id="tRound" style="display:none"></span></div>
-    <div id="zone"><span class="tag dark" id="zTxt"></span><div id="zDir" class="ink"><i id="zArrow"></i><span id="zDist"></span></div><div id="boss" class="ink"><span id="bossN"></span><u><b id="bossB"></b></u></div></div>
+    <div id="zone"><span class="tag dark" id="zTxt"></span><div id="zDir" class="ink"><i id="zArrow"><svg viewBox="0 0 40 40"><path d="M20 2L35 18H25.500V38H14.500V18H5Z"/></svg></i><span id="zDist"></span></div><div id="boss" class="ink"><span id="bossN"></span><u><b id="bossB"></b></u></div></div>
     <div id="moods"></div>
     <div id="radio"></div>
     <div id="feed"></div>
@@ -257,12 +258,12 @@ html[data-lang=en] .tag{font-size:14px}html[data-lang=en] h1{font-size:clamp(38p
   <div id="screen"></div>
   <div id="load"><span id="loadTxt">마지막 능선</span><u><b id="loadBar"></b></u></div>
 </div>
-<script>window.ASSETV='0172edf7';window.BUILD='8324897a'</script><script>(()=>{const S=['ko','en','zh'],pick=v=>{v=String(v||'').toLowerCase();return v.startsWith('ko')?'ko':v.startsWith('zh')?'zh':v?'en':''},Q=new URLSearchParams(location.search).get('lang');let L=S.includes(Q)?Q:'';try{if(L)localStorage.setItem('play.lang',L);else L=localStorage.getItem('play.lang')||''}catch(e){}
+<script>window.ASSETV='0172edf7';window.BUILD='935b1400'</script><script>(()=>{const S=['ko','en','zh'],pick=v=>{v=String(v||'').toLowerCase();return v.startsWith('ko')?'ko':v.startsWith('zh')?'zh':v?'en':''},Q=new URLSearchParams(location.search).get('lang');let L=S.includes(Q)?Q:'';try{if(L)localStorage.setItem('play.lang',L);else L=localStorage.getItem('play.lang')||''}catch(e){}
 if(!S.includes(L))L=/^(localhost|127\.)/.test(location.hostname)?'ko':pick(navigator.language)||'ko';window.__LANG=L;const H=document.documentElement;H.lang=L==='zh'?'zh-Hans':L;H.dataset.lang=L;
 window.__setLang=v=>{try{localStorage.setItem('play.lang',v)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');if(u.href!==location.href)history.replaceState(null,'',u);location.reload()};
 window.__langs=el=>{for(const[v,t]of[['ko','한국어'],['en','English'],['zh','中文']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=v==='zh'?'zh-Hans':v;b.setAttribute('aria-pressed',v===L);b.onclick=e=>{e.stopPropagation();if(v!==L)window.__setLang(v)};el.append(b)}el.setAttribute('role','group');el.setAttribute('aria-label','Language');el.classList.add('langs')};
 const D={"마지막 능선":["Last Ridge","最后的山脊"],"숨음":["Hidden","已隐藏"],"다시 연결하는 중…":["Reconnecting…","正在重新连接……"],"건너뛰기 ▸▸":["Skip ▸▸","跳过 ▸▸"],"방장을 기다리는 중…":["Waiting for the host…","正在等待房主……"]};if(L!=='ko'){const i=L==='en'?0:1,T=s=>{const k=s.trim();let v=D[k],a=[];if(!v){let n=0;v=D[k.replace(/\d+(?:\.\d+)*/g,m=>(a.push(m),'{'+n+++'}'))]}return v?s.replace(k,()=>v[i].replace(/\{(\d+)\}/g,(m,x)=>a[x])):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
-<script type="module" src="game.bundle.js?v=8324897a"></script>
+<script type="module" src="game.bundle.js?v=935b1400"></script>
 </body>
 </html>

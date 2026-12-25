@@ -258,12 +258,12 @@ html[data-lang=en] .tag{font-size:14px}html[data-lang=en] h1{font-size:clamp(38p
   <div id="screen"></div>
   <div id="load"><span id="loadTxt">마지막 능선</span><u><b id="loadBar"></b></u></div>
 </div>
-<script>window.ASSETV='0172edf7';window.BUILD='17aa79d4'</script><script>(()=>{const S=['ko','en','zh'],pick=v=>{v=String(v||'').toLowerCase();return v.startsWith('ko')?'ko':v.startsWith('zh')?'zh':v?'en':''},Q=new URLSearchParams(location.search).get('lang');let L=S.includes(Q)?Q:'';try{if(L)localStorage.setItem('play.lang',L);else L=localStorage.getItem('play.lang')||''}catch(e){}
+<script>window.ASSETV='0172edf7';window.BUILD='2720aaa3'</script><script>(()=>{const S=['ko','en','zh'],pick=v=>{v=String(v||'').toLowerCase();return v.startsWith('ko')?'ko':v.startsWith('zh')?'zh':v?'en':''},Q=new URLSearchParams(location.search).get('lang');let L=S.includes(Q)?Q:'';try{if(L)localStorage.setItem('play.lang',L);else L=localStorage.getItem('play.lang')||''}catch(e){}
 if(!S.includes(L))L=/^(localhost|127\.)/.test(location.hostname)?'ko':pick(navigator.language)||'ko';window.__LANG=L;const H=document.documentElement;H.lang=L==='zh'?'zh-Hans':L;H.dataset.lang=L;
 window.__setLang=v=>{try{localStorage.setItem('play.lang',v)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');if(u.href!==location.href)history.replaceState(null,'',u);location.reload()};
 window.__langs=el=>{for(const[v,t]of[['ko','한국어'],['en','English'],['zh','中文']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=v==='zh'?'zh-Hans':v;b.setAttribute('aria-pressed',v===L);b.onclick=e=>{e.stopPropagation();if(v!==L)window.__setLang(v)};el.append(b)}el.setAttribute('role','group');el.setAttribute('aria-label','Language');el.classList.add('langs')};
 const D={"마지막 능선":["Last Ridge","最后的山脊"],"숨음":["Hidden","已隐藏"],"다시 연결하는 중…":["Reconnecting…","正在重新连接……"],"건너뛰기 ▸▸":["Skip ▸▸","跳过 ▸▸"],"방장을 기다리는 중…":["Waiting for the host…","正在等待房主……"]};if(L!=='ko'){const i=L==='en'?0:1,T=s=>{const k=s.trim();let v=D[k],a=[];if(!v){let n=0;v=D[k.replace(/\d+(?:\.\d+)*/g,m=>(a.push(m),'{'+n+++'}'))]}return v?s.replace(k,()=>v[i].replace(/\{(\d+)\}/g,(m,x)=>a[x])):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
-<script type="module" src="game.bundle.js?v=17aa79d4"></script>
+<script type="module" src="game.bundle.js?v=2720aaa3"></script>
 </body>
 </html>

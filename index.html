@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#101320"><link rel="icon" href="data:,">
-<title>마지막 능선</title>
-<meta name="claude:search" content="마지막 능선은 만화풍(굵은 먹선, 셀 셰이딩) 1인칭 배틀로얄 초안이다. 실외 농장 지도에서 소총과 저격총으로 싸우고 방탄복·헬멧·붕대·길리슈트를 주우며, 줄어드는 구역 안에서 마지막까지 살아남는다. 석궁전·저격전 모드도 있다. 모바일 가로 화면용 3D 웹게임. 슈팅, FPS, 서바이벌.">
-<meta property="og:title" content="마지막 능선 · Last Ridge">
+<title>회색의 신호: 잃어버린 분대</title>
+<meta name="claude:search" content="회색의 신호: 잃어버린 분대은 만화풍(굵은 먹선, 셀 셰이딩) 1인칭 배틀로얄 초안이다. 실외 농장 지도에서 소총과 저격총으로 싸우고 방탄복·헬멧·붕대·길리슈트를 주우며, 줄어드는 구역 안에서 마지막까지 살아남는다. 석궁전·저격전 모드도 있다. 모바일 가로 화면용 3D 웹게임. 슈팅, FPS, 서바이벌.">
+<meta property="og:title" content="회색의 신호: 잃어버린 분대 · Grey Signal: Lost Squad">
 <meta name="description" content="만화풍 1인칭 4인 배틀로얄과 캠페인. 소총과 저격총, 방탄복과 헬멧, 줄어드는 구역. 방 코드로 친구와 바로 겨룬다.">
 <style>
 @font-face{font-family:BHS;src:url(a/font/bhs-ko.woff2) format('woff2');font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7AF}
@@ -256,14 +256,14 @@ html[data-lang=en] .tag{font-size:14px}html[data-lang=en] h1{font-size:clamp(38p
   <div id="cine"><i class="cb t"></i><i class="cb b"></i><div id="cFade"></div><div id="cCap"></div><div id="cTtl"></div><div id="cSay"></div><button id="cSkip">건너뛰기 ▸▸</button><div id="cWait">방장을 기다리는 중…</div></div>
   <div id="note"></div>
   <div id="screen"></div>
-  <div id="load"><span id="loadTxt">마지막 능선</span><u><b id="loadBar"></b></u></div>
+  <div id="load"><span id="loadTxt">회색의 신호: 잃어버린 분대</span><u><b id="loadBar"></b></u></div>
 </div>
-<script>window.ASSETV='0172edf7';window.BUILD='5a061117'</script><script>(()=>{const S=['ko','en','zh'],pick=v=>{v=String(v||'').toLowerCase();return v.startsWith('ko')?'ko':v.startsWith('zh')?'zh':v?'en':''},Q=new URLSearchParams(location.search).get('lang');let L=S.includes(Q)?Q:'';try{if(L)localStorage.setItem('play.lang',L);else L=localStorage.getItem('play.lang')||''}catch(e){}
-if(!S.includes(L))L=/^(localhost|127\.)/.test(location.hostname)?'ko':pick(navigator.language)||'ko';window.__LANG=L;const H=document.documentElement;H.lang=L==='zh'?'zh-Hans':L;H.dataset.lang=L;
+<script>window.ASSETV='0172edf7';window.BUILD='20261228-title'</script><script>(()=>{const S=['ko','en','zh'],pick=v=>{v=String(v||'').toLowerCase();return v.startsWith('ko')?'ko':v.startsWith('zh')?'zh':v?'en':''},Q=new URLSearchParams(location.search).get('lang');let L=S.includes(Q)?Q:'';try{if(L)localStorage.setItem('play.lang',L);else L=localStorage.getItem('play.lang')||''}catch(e){}
+if(!S.includes(L))L=/^(localhost|127\.)/.test(location.hostname)?'ko':pick(navigator.language)||'ko';window.__LANG=L;const H=document.documentElement;H.lang=L==='zh'?'zh-Hans':L;H.dataset.lang=L;document.title=({ko:'회색의 신호: 잃어버린 분대',en:'Grey Signal: Lost Squad',zh:'灰色信号：失落的小队'})[L];
 window.__setLang=v=>{try{localStorage.setItem('play.lang',v)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');if(u.href!==location.href)history.replaceState(null,'',u);location.reload()};
 window.__langs=el=>{for(const[v,t]of[['ko','한국어'],['en','English'],['zh','中文']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=v==='zh'?'zh-Hans':v;b.setAttribute('aria-pressed',v===L);b.onclick=e=>{e.stopPropagation();if(v!==L)window.__setLang(v)};el.append(b)}el.setAttribute('role','group');el.setAttribute('aria-label','Language');el.classList.add('langs')};
-const D={"마지막 능선":["Last Ridge","最后的山脊"],"숨음":["Hidden","已隐藏"],"다시 연결하는 중…":["Reconnecting…","正在重新连接……"],"건너뛰기 ▸▸":["Skip ▸▸","跳过 ▸▸"],"방장을 기다리는 중…":["Waiting for the host…","正在等待房主……"]};if(L!=='ko'){const i=L==='en'?0:1,T=s=>{const k=s.trim();let v=D[k],a=[];if(!v){let n=0;v=D[k.replace(/\d+(?:\.\d+)*/g,m=>(a.push(m),'{'+n+++'}'))]}return v?s.replace(k,()=>v[i].replace(/\{(\d+)\}/g,(m,x)=>a[x])):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
+const D={"회색의 신호: 잃어버린 분대":["Grey Signal: Lost Squad","灰色信号：失落的小队"],"숨음":["Hidden","已隐藏"],"다시 연결하는 중…":["Reconnecting…","正在重新连接……"],"건너뛰기 ▸▸":["Skip ▸▸","跳过 ▸▸"],"방장을 기다리는 중…":["Waiting for the host…","正在等待房主……"]};if(L!=='ko'){const i=L==='en'?0:1,T=s=>{const k=s.trim();let v=D[k],a=[];if(!v){let n=0;v=D[k.replace(/\d+(?:\.\d+)*/g,m=>(a.push(m),'{'+n+++'}'))]}return v?s.replace(k,()=>v[i].replace(/\{(\d+)\}/g,(m,x)=>a[x])):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
-<script type="module" src="game.bundle.js?v=5a061117"></script>
+<script type="module" src="game.bundle.js?v=20261228-title"></script>
 </body>
 </html>

@@ -271,8 +271,8 @@ html[data-lang=zh-hant] body,html[data-lang=ja] body{font-family:system-ui,'Noto
   <div id="load"><span id="loadTxt">회색의 신호: 잃어버린 분대</span><u><b id="loadBar"></b></u></div>
 </div>
 <script>window.ASSETV='0172edf7';window.BUILD='3193b4ca'</script><script>(()=>{const S=['en','ko','zh-Hans','zh-Hant','ja'],pick=v=>{const s=String(v||'').toLowerCase();return s==='en'||s.startsWith('en-')?'en':s==='ko'||s.startsWith('ko-')?'ko':s==='ja'||s.startsWith('ja-')?'ja':/^zh-(hant|tw|hk|mo)/.test(s)?'zh-Hant':s==='zh'||s.startsWith('zh-')?'zh-Hans':''},Q=pick(new URLSearchParams(location.search).get('lang'));let L=Q;try{L=L||pick(localStorage.getItem('play.lang'));if(Q)localStorage.setItem('play.lang',Q)}catch(e){}
-L=L||(/^(localhost|127\.)/.test(location.hostname)?'ko':'en');window.__LANG=L; /* 시험은 한국어로 */const H=document.documentElement;H.lang=L;H.dataset.lang=L==='zh-Hans'?'zh':L==='zh-Hant'?'zh-hant':L;
-window.__setLang=v=>{v=pick(v);if(!v||!S.includes(v)||v===L)return;try{localStorage.setItem('play.lang',v)}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',v);location.assign(u.href)};
+L=L||(/^(localhost|127\.)/.test(location.hostname)&&'ko')||(navigator.languages&&navigator.languages.length?[...navigator.languages]:[navigator.language]).map(pick).find(Boolean)||'en';window.__LANG=L; /* 시험(내 컴퓨터 주소)은 한국어로 */const H=document.documentElement;H.lang=L;H.dataset.lang=L==='zh-Hans'?'zh':L==='zh-Hant'?'zh-hant':L;
+window.__setLang=v=>{v=pick(v);if(!v||!S.includes(v)||v===L)return;const u=new URL(location.href);try{localStorage.setItem('play.lang',v);u.searchParams.delete('lang')}catch(e){u.searchParams.set('lang',v)}if(u.href!==location.href)history.replaceState(null,'',u);location.reload()};
 window.__langs=el=>{el.replaceChildren();for(const[v,t]of[['en','English'],['ko','한국어'],['zh-Hans','简体中文'],['zh-Hant','繁體中文'],['ja','日本語']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=v;b.setAttribute('aria-pressed',v===L);b.onclick=e=>{e.stopPropagation();if(v!==L)window.__setLang(v)};el.append(b)}el.setAttribute('role','group');el.setAttribute('aria-label','Language');el.classList.add('langs')};
 const D={"회색의 신호: 잃어버린 분대":["Grey Signal: Lost Squad","灰色信号：失落小队","灰色信號：失落小隊","灰色の信号：失われた分隊"],"숨음":["Hidden","已隐藏","已隱藏","隠れています"],"다시 연결하는 중…":["Reconnecting…","正在重新连接……","正在重新連接……","再接続中…"],"건너뛰기 ▸▸":["Skip ▸▸","跳过 ▸▸","跳過 ▸▸","スキップ ▸▸"],"방장을 기다리는 중…":["Waiting for the host…","正在等待房主……","正在等待房主……","ホストを待っています…"]};if(L!=='ko'){const i=({en:0,'zh-Hans':1,'zh-Hant':2,ja:3})[L],T=s=>{const k=s.trim();let v=D[k],a=[];if(!v){let n=0;v=D[k.replace(/\d+(?:\.\d+)*/g,m=>(a.push(m),'{'+n+++'}'))]}return v?s.replace(k,()=>v[i].replace(/\{(\d+)\}/g,(m,x)=>a[x])):null},w=document.createTreeWalker(document,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;const v=T(n.nodeValue);if(v!==null)n.nodeValue=v}else for(const a of['title','alt','aria-label','placeholder','data-key']){const x=n.getAttribute(a);if(x){const v=T(x);if(v!==null)n.setAttribute(a,v)}}}}
 const labels=[['en','English'],['ko','한국어'],['zh-Hans','简体中文'],['zh-Hant','繁體中文'],['ja','日本語']];
@@ -294,5 +294,31 @@ const labels=[['en','English'],['ko','한국어'],['zh-Hans','简体中文'],['z
 
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
 <script type="module" src="game.bundle.js?v=3193b4ca"></script>
+<!-- 메인 화면 오른쪽 위의 언어 단추. 저택의 밤과 같은 모양(그쪽 tools/title-options.html). i18n이 만드는 선택 상자를 대신한다 -->
+<style id="lang-button-style">
+.lopt{position:absolute;top:calc(12px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));z-index:40;display:flex;gap:12px;align-items:flex-start;pointer-events:none;font-family:BHS,HY,"PingFang SC","Hiragino Sans","Microsoft YaHei",sans-serif;font-size:15px;line-height:1}
+.lopt button{pointer-events:auto;font:inherit;margin:0;height:38px;padding:2px 14px 0;border:0;background:#10121f;color:#fff;white-space:nowrap;cursor:pointer}
+.lopt .grp{display:flex;border:3px solid #000;box-shadow:3px 4px 0 #000;transform:skew(-6deg);background:#000}
+.lopt .menu button[aria-checked=true]{background:#ffe14a;color:#111}
+.lopt .lang{position:relative}
+.lopt .lang .grp button{background:#fff;color:#111;display:flex;align-items:center;gap:7px}
+.lopt .lang svg{width:16px;height:16px;flex:none;margin-top:-2px}.lopt .lang .arr{width:10px;height:7px;transition:transform .12s}
+.lopt .lang.open .arr{transform:rotate(180deg)}
+.lopt .menu{display:none;position:absolute;right:4px;top:48px;min-width:100%;flex-direction:column;border:3px solid #000;box-shadow:4px 5px 0 #000;background:#000;gap:2px}
+.lopt .lang.open .menu{display:flex}
+.lopt .menu button{height:40px;text-align:left;padding-right:22px}
+.lopt button:focus-visible{outline:3px solid #ff5040;outline-offset:1px}
+@media(max-height:340px){.lopt{top:calc(8px + env(safe-area-inset-top));font-size:14px}.lopt button{height:36px}}
+</style>
+<script id="lang-button-script">
+window.__langs=host=>{const N=[['en','English'],['ko','한국어'],['zh-Hans','简体中文'],['zh-Hant','繁體中文'],['ja','日本語']],L=window.__LANG||'en',W={en:'Language',ko:'언어','zh-Hans':'语言','zh-Hant':'語言',ja:'言語'};
+const el=(t,c,p)=>{const e=document.createElement(t);if(c)e.className=c;if(p)p.append(e);return e};host.className='lopt';host.replaceChildren();
+for(const t of['pointerdown','pointerup','touchstart','touchend','mousedown','click'])host.addEventListener(t,e=>e.stopPropagation());
+const lg=el('div','lang',host),b=el('button','',el('div','grp',lg)),menu=el('div','menu',lg);b.type='button';b.setAttribute('aria-label',W[L]);b.setAttribute('aria-haspopup','true');
+b.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><ellipse cx="8" cy="8" rx="3" ry="6.8"/><path d="M1.2 8h13.6"/></svg><span></span><svg class="arr" viewBox="0 0 10 7" aria-hidden="true"><path d="M0 0h10L5 7z" fill="currentColor"/></svg>';b.children[1].textContent=N.find(n=>n[0]===L)[1];
+const open=o=>{lg.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};open(false);b.onclick=()=>open(!lg.classList.contains('open'));menu.setAttribute('role','menu');
+for(const[v,t]of N){const m=el('button','',menu);m.type='button';m.lang=v;m.textContent=t;m.setAttribute('role','menuitemradio');m.setAttribute('aria-checked',v===L);m.onclick=()=>v===L?open(false):window.__setLang(v)}
+document.getElementById('app').addEventListener('pointerdown',()=>open(false));lg.onkeydown=e=>{if(e.key==='Escape')open(false)}};
+</script>
 </body>
 </html>

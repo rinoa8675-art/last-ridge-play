@@ -129,8 +129,16 @@ html[data-lang=zh] body{font-weight:700}
 .mt{font-size:clamp(17px,calc(var(--vh)*5.4),24px);color:#ffe14a}.mt small{font-size:.62em;color:#fff;margin-left:9px}.mdet p{margin:1px 0 4px;font-size:clamp(12px,calc(var(--vh)*3.5),14.5px);line-height:1.35;word-break:keep-all}.mdet ul,.rs{list-style:none;margin:0;padding:0;font-size:clamp(11px,calc(var(--vh)*3.2),13px);color:#9aa3c4;line-height:1.45}.mdet li:before,.rs li:before{content:"";display:inline-block;width:9px;height:9px;border:2px solid #000;background:#3a3f5c;margin-right:7px;transform:rotate(45deg)}.mdet li.on,.rs li.on{color:#fff}.mdet li.on:before,.rs li.on:before{background:#ffe14a}
 .rs{display:inline-block;text-align:left;font-size:clamp(13px,calc(var(--vh)*3.8),16px);margin:4px 0}.opt button.wide{min-width:150px}.opt button[disabled]{opacity:.3}
 #bars .tb{position:relative;flex:none;width:calc(45px*var(--k));height:calc(45px*var(--k))}
-body.pc .tb,body.pc #stickHint{display:none}body.pc #bAct.on{display:flex;right:auto;left:50%;margin-left:-66px;bottom:26%;pointer-events:none}body.pc #bHeal,body.pc #bNade{display:flex;pointer-events:none;width:40px;height:40px;right:auto;left:calc(47% + 236px);bottom:calc(12px + env(safe-area-inset-bottom))}body.pc #bNade{left:calc(47% + 284px)}body.pc #aRe{display:none}
+body.pc .tb,body.pc #stickHint{display:none}body.pc #bAct.on{display:flex;right:auto;left:50%;margin-left:-66px;bottom:26%;pointer-events:none}body.pc #bHeal,body.pc #bNade{display:flex;pointer-events:none;width:40px;height:40px;right:auto;left:calc(47% + 236px);bottom:calc(30px + env(safe-area-inset-bottom))}body.pc #bNade{left:calc(47% + 284px)}body.pc #aRe{display:none}
 #hud.dead .tb,#hud.dead #stickHint,#hud.dead #stick,#hud.dead #ammo,#hud.dead #bMode{display:none!important}#hud.cine>*:not(.ink){visibility:hidden}#hud.cine #bars{display:none!important}
+/* PC: 단축키 표와 키 모양. 화면의 표시마다 누를 키를 붙인다 */
+kbd,body.pc #bHeal:after,body.pc #bNade:after,body.pc #ammo:after,body.pc #bMode:after,body.pc #bAct:after{display:inline-block;font:inherit;font-size:11px;line-height:15px;min-width:18px;height:18px;padding:0 4px;text-align:center;color:#111;background:#fff;border:2px solid #000;border-radius:4px;box-shadow:0 2px 0 #000;text-shadow:none;white-space:nowrap}
+#keys,#slots{display:none}body.pc #keys{display:grid;position:absolute;left:12px;bottom:12px;grid-template-columns:auto auto;gap:4px 14px;padding:7px 10px 8px;background:rgba(10,12,24,.5);border:2.5px solid rgba(0,0,0,.75);font-size:12px}body.pc #keys.off,#hud.dead #keys,#hud.edit #keys{display:none}
+.keyg div{display:flex;align-items:center;gap:3px;white-space:nowrap}.keyg span{margin-left:4px;color:#fff;text-shadow:0 1px 0 #000,0 0 2px #000}
+#screen .keyg{display:grid;grid-template-columns:repeat(4,auto);gap:6px 18px;justify-content:center;font-size:13px;margin:4px 0 8px}
+body.pc #slots{display:flex;position:absolute;right:14px;bottom:88px;gap:6px}#hud.dead #slots{display:none!important}#slots div{display:flex;align-items:center;gap:5px;padding:3px 9px 3px 5px;background:rgba(16,18,34,.7);border:2.5px solid #000;font-size:13px;transform:skew(-6deg);opacity:.75}#slots div.on{background:#ffe14a;color:#111;opacity:1}
+body.pc #bHeal:after,body.pc #bNade:after{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%)}body.pc #bHeal:after{content:'F'}body.pc #bNade:after{content:'G'}body.pc #ammo:after{content:'R';margin-left:8px;vertical-align:4px}body.pc #bMode:after{content:'B';margin-left:7px}body.pc #bAct:after{content:'E';margin-left:9px;font-size:15px;height:22px;line-height:19px;min-width:22px}
+#app.slim #keys{bottom:104px!important}
 /* 화면(제목·대기실·결과) */
 #screen{display:none;z-index:6;pointer-events:auto;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,rgba(10,12,24,.25),rgba(6,7,14,.82))}
 #screen.on{display:flex}#screen.clear{background:none;pointer-events:none}#screen.clear .card{pointer-events:auto}
@@ -254,6 +262,7 @@ html[data-lang=zh-hant] body,html[data-lang=ja] body{font-family:system-ui,'Noto
     <span class="tag" id="hide">숨음</span>
     <div id="rejoin"><span class="tag">다시 연결하는 중…</span><b id="rjTxt"></b></div>
     <div id="spec"><span class="tag" id="specTxt"></span></div>
+    <div id="keys" class="keyg"></div><div id="slots"></div>
     <div id="stickHint"></div>
     <div id="stick"><i></i></div>
     <div class="tb" id="bFire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="6.5"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5"/></svg><svg class="lob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 9c4.200 0 6.500 2.800 6.500 6.500S16 22 12 22s-6.500-2.800-6.500-6.500S7.800 9 12 9z"/><path d="M9.500 9V5h5v4M14.500 5.500l4 1.500 1 4M6 15.500h12"/><circle cx="7" cy="5" r="1.800"/></svg></div>
@@ -270,7 +279,7 @@ html[data-lang=zh-hant] body,html[data-lang=ja] body{font-family:system-ui,'Noto
   <div id="screen"></div>
   <div id="load"><span id="loadTxt">회색의 신호: 잃어버린 분대</span><u><b id="loadBar"></b></u></div>
 </div>
-<script>window.ASSETV='0172edf7';window.BUILD='790484c3'</script><script>(()=>{const S=['en','ko','zh-Hans','zh-Hant','ja'],pick=v=>{const s=String(v||'').toLowerCase();return s==='en'||s.startsWith('en-')?'en':s==='ko'||s.startsWith('ko-')?'ko':s==='ja'||s.startsWith('ja-')?'ja':/^zh-(hant|tw|hk|mo)/.test(s)?'zh-Hant':s==='zh'||s.startsWith('zh-')?'zh-Hans':''},Q=pick(new URLSearchParams(location.search).get('lang'));let L=Q;try{L=L||pick(localStorage.getItem('play.lang'));if(Q)localStorage.setItem('play.lang',Q)}catch(e){}
+<script>window.ASSETV='0172edf7';window.BUILD='e3812fd6'</script><script>(()=>{const S=['en','ko','zh-Hans','zh-Hant','ja'],pick=v=>{const s=String(v||'').toLowerCase();return s==='en'||s.startsWith('en-')?'en':s==='ko'||s.startsWith('ko-')?'ko':s==='ja'||s.startsWith('ja-')?'ja':/^zh-(hant|tw|hk|mo)/.test(s)?'zh-Hant':s==='zh'||s.startsWith('zh-')?'zh-Hans':''},Q=pick(new URLSearchParams(location.search).get('lang'));let L=Q;try{L=L||pick(localStorage.getItem('play.lang'));if(Q)localStorage.setItem('play.lang',Q)}catch(e){}
 L=L||(/^(localhost|127\.)/.test(location.hostname)&&'ko')||(navigator.languages&&navigator.languages.length?[...navigator.languages]:[navigator.language]).map(pick).find(Boolean)||'en';window.__LANG=L; /* 시험(내 컴퓨터 주소)은 한국어로 */const H=document.documentElement;H.lang=L;H.dataset.lang=L==='zh-Hans'?'zh':L==='zh-Hant'?'zh-hant':L;
 window.__setLang=v=>{v=pick(v);if(!v||!S.includes(v)||v===L)return;const u=new URL(location.href);try{localStorage.setItem('play.lang',v);u.searchParams.delete('lang')}catch(e){u.searchParams.set('lang',v)}if(u.href!==location.href)history.replaceState(null,'',u);location.reload()};
 window.__langs=el=>{el.replaceChildren();for(const[v,t]of[['en','English'],['ko','한국어'],['zh-Hans','简体中文'],['zh-Hant','繁體中文'],['ja','日本語']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=v;b.setAttribute('aria-pressed',v===L);b.onclick=e=>{e.stopPropagation();if(v!==L)window.__setLang(v)};el.append(b)}el.setAttribute('role','group');el.setAttribute('aria-label','Language');el.classList.add('langs')};
@@ -293,7 +302,7 @@ const labels=[['en','English'],['ko','한국어'],['zh-Hans','简体中文'],['z
 
 
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
-<script type="module" src="game.bundle.js?v=790484c3"></script>
+<script type="module" src="game.bundle.js?v=e3812fd6"></script>
 <!-- 메인 화면 오른쪽 위의 언어 단추. 저택의 밤과 같은 모양(그쪽 tools/title-options.html). i18n이 만드는 선택 상자를 대신한다 -->
 <style id="lang-button-style">
 .lopt{position:absolute;top:calc(12px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));z-index:40;display:flex;gap:12px;align-items:flex-start;pointer-events:none;font-family:BHS,HY,"PingFang SC","Hiragino Sans","Microsoft YaHei",sans-serif;font-size:15px;line-height:1}

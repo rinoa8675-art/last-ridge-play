@@ -270,7 +270,7 @@ html[data-lang=zh-hant] body,html[data-lang=ja] body{font-family:system-ui,'Noto
   <div id="screen"></div>
   <div id="load"><span id="loadTxt">회색의 신호: 잃어버린 분대</span><u><b id="loadBar"></b></u></div>
 </div>
-<script>window.ASSETV='0172edf7';window.BUILD='c7c2e053'</script><script>(()=>{const S=['en','ko','zh-Hans','zh-Hant','ja'],pick=v=>{const s=String(v||'').toLowerCase();return s==='en'||s.startsWith('en-')?'en':s==='ko'||s.startsWith('ko-')?'ko':s==='ja'||s.startsWith('ja-')?'ja':/^zh-(hant|tw|hk|mo)/.test(s)?'zh-Hant':s==='zh'||s.startsWith('zh-')?'zh-Hans':''},Q=pick(new URLSearchParams(location.search).get('lang'));let L=Q;try{L=L||pick(localStorage.getItem('play.lang'));if(Q)localStorage.setItem('play.lang',Q)}catch(e){}
+<script>window.ASSETV='0172edf7';window.BUILD='f7e22604'</script><script>(()=>{const S=['en','ko','zh-Hans','zh-Hant','ja'],pick=v=>{const s=String(v||'').toLowerCase();return s==='en'||s.startsWith('en-')?'en':s==='ko'||s.startsWith('ko-')?'ko':s==='ja'||s.startsWith('ja-')?'ja':/^zh-(hant|tw|hk|mo)/.test(s)?'zh-Hant':s==='zh'||s.startsWith('zh-')?'zh-Hans':''},Q=pick(new URLSearchParams(location.search).get('lang'));let L=Q;try{L=L||pick(localStorage.getItem('play.lang'));if(Q)localStorage.setItem('play.lang',Q)}catch(e){}
 L=L||(/^(localhost|127\.)/.test(location.hostname)&&'ko')||(navigator.languages&&navigator.languages.length?[...navigator.languages]:[navigator.language]).map(pick).find(Boolean)||'en';window.__LANG=L; /* 시험(내 컴퓨터 주소)은 한국어로 */const H=document.documentElement;H.lang=L;H.dataset.lang=L==='zh-Hans'?'zh':L==='zh-Hant'?'zh-hant':L;
 window.__setLang=v=>{v=pick(v);if(!v||!S.includes(v)||v===L)return;const u=new URL(location.href);try{localStorage.setItem('play.lang',v);u.searchParams.delete('lang')}catch(e){u.searchParams.set('lang',v)}if(u.href!==location.href)history.replaceState(null,'',u);location.reload()};
 window.__langs=el=>{el.replaceChildren();for(const[v,t]of[['en','English'],['ko','한국어'],['zh-Hans','简体中文'],['zh-Hant','繁體中文'],['ja','日本語']]){const b=document.createElement('button');b.type='button';b.textContent=t;b.lang=v;b.setAttribute('aria-pressed',v===L);b.onclick=e=>{e.stopPropagation();if(v!==L)window.__setLang(v)};el.append(b)}el.setAttribute('role','group');el.setAttribute('aria-label','Language');el.classList.add('langs')};
@@ -293,7 +293,7 @@ const labels=[['en','English'],['ko','한국어'],['zh-Hans','简体中文'],['z
 
 
 for(const e of document.querySelectorAll('[data-langs]'))window.__langs(e)})();</script>
-<script type="module" src="game.bundle.js?v=c7c2e053"></script>
+<script type="module" src="game.bundle.js?v=f7e22604"></script>
 <!-- 메인 화면 오른쪽 위의 언어 단추. 저택의 밤과 같은 모양(그쪽 tools/title-options.html). i18n이 만드는 선택 상자를 대신한다 -->
 <style id="lang-button-style">
 .lopt{position:absolute;top:calc(12px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));z-index:40;display:flex;gap:12px;align-items:flex-start;pointer-events:none;font-family:BHS,HY,"PingFang SC","Hiragino Sans","Microsoft YaHei",sans-serif;font-size:15px;line-height:1}
